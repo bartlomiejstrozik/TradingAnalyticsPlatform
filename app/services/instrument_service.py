@@ -72,12 +72,9 @@ class InstrumentService:
         return updated
 
 
-    def delete(self, instrument_id: int) -> Instrument | None:
-        instrument = self._repository.get_by_id(instrument_id)
-        
-        if instrument is None:
+    def delete(self, instrument_id: int) -> None:
+        if not self._repository.delete(instrument_id):
             raise InstrumentNotFoundError(
                 f"Instrument {instrument_id} not found"
             )
-
-        return self._repository.delete(instrument_id)
+        
